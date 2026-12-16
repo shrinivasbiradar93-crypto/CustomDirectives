@@ -1,0 +1,30 @@
+<section class="counter-card" aria-labelledby="counter-title">
+  <div class="eyebrow">CUSTOM DIRECTIVE</div>
+  <h2 id="counter-title">Character counter</h2>
+  <p class="intro">Keep your message concise. The limit is 100 characters.</p>
+
+  <label for="message">Your message</label>
+  <textarea
+    id="message"
+    appCharacterCounter
+    rows="5"
+    placeholder="Start typing..."
+    aria-describedby="counter-help counter-status"
+    (characterCountChange)="onCharacterCountChange($event)"></textarea>
+
+  <div class="counter-row">
+    <span class="count">{{ status.count }} / 100 characters</span>
+    <span
+      id="counter-status"
+      class="indicator"
+      [class.at-limit]="status.atLimit"
+      role="status"
+      aria-live="polite">
+      <span class="indicator-dot" aria-hidden="true"></span>
+      {{ validationMessage }}
+    </span>
+  </div>
+  <p id="counter-help" class="help-text">
+    You can enter up to 100 characters. Extra characters are not accepted.
+  </p>
+</section>
